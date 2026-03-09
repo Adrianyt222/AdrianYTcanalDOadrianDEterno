@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu do Adrian</title>
+    <style>
+        body { 
+            font-family: 'Courier New', Courier, monospace; 
+            background-color: #222; 
+            color: white;
+            margin: 0; padding: 15px;
+        }
+        /* Avatar do Adrian no canto */
+        .header { display: flex; justify-content: center; align-items: center; position: relative; padding: 20px; }
+        .avatar { 
+            position: absolute; top: 10px; right: 10px; 
+            width: 60px; height: 60px; 
+            border-radius: 50%; border: 3px solid #e10613;
+            box-shadow: 0 0 10px rgba(225, 6, 19, 0.5);
+        }
+
+        .container { max-width: 500px; margin: auto; background: #333; padding: 20px; border-radius: 15px; border: 2px solid #e10613; }
+        
+        h1 { color: #e10613; text-shadow: 2px 2px #000; text-align: center; margin: 0; }
+        .subtitle { text-align: center; color: #aaa; margin-bottom: 20px; display: block; }
+
+        .item { 
+            background: #444; margin: 8px 0; padding: 12px; 
+            border-radius: 8px; display: flex; justify-content: space-between; align-items: center;
+            border-left: 5px solid #e10613;
+        }
+        
+        button.add { 
+            background: #e10613; color: white; border: none; 
+            padding: 10px 15px; border-radius: 5px; font-weight: bold; cursor: pointer;
+        }
+
+        .carrinho { background: #1a1a1a; padding: 15px; border-radius: 10px; margin-top: 20px; border: 1px solid #444; }
+        
+        input { 
+            width: 100%; padding: 12px; margin: 8px 0; 
+            background: #222; border: 1px solid #e10613; 
+            color: white; border-radius: 5px; box-sizing: border-box;
+        }
+
+        .btn-whatsapp { 
+            width: 100%; background: #25D366; color: white; border: none; 
+            padding: 15px; font-size: 18px; font-weight: bold; border-radius: 8px; 
+            cursor: pointer; margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>MENU DO ADRIAN</h1>
+    <img src="https://i.imgur.com/vH6Z4y4.jpg" class="avatar" alt="Adrian">
+</div>
+<span class="subtitle">Adrian's Food & Tech</span>
+
+<div class="container">
+    <div id="menu">
+        <div class="item"><span>Misto - $5</span> <button class="add" onclick="add('Misto', 5)">+</button></div>
+        <div class="item"><span>Pão - $2</span> <button class="add" onclick="add('Pão', 2)">+</button></div>
+        <div class="item"><span>Refrigerante - $10</span> <button class="add" onclick="add('Refrigerante', 10)">+</button></div>
+        <div class="item"><span>Água - $1</span> <button class="add" onclick="add('Água', 1)">+</button></div>
+        <div class="item"><span>Bolo Chocolate - $59</span> <button class="add" onclick="add('Bolo Chocolate', 59)">+</button></div>
+        <div class="item"><span>Pudim - $30</span> <button class="add" onclick="add('Pudim', 30)">+</button></div>
+        <div class="item"><span>Bolo Cenoura - $30</span> <button class="add" onclick="add('Bolo Cenoura', 30)">+</button></div>
+        <div class="item"><span>10 Pão de Queijo - $20</span> <button class="add" onclick="add('10 Pão de Queijo', 20)">+</button></div>
+    </div>
+
+    <div class="carrinho">
+        <h3>🛒 Pedido:</h3>
+        <div id="lista-pedido">Vazio</div>
+        <p><strong>Total: $<span id="total">0</span></strong></p>
+    </div>
+
+    <input type="text" id="nome" placeholder="Seu Nome">
+    <input type="text" id="endereco" placeholder="Endereço">
+    <input type="text" id="bairro" placeholder="Bairro">
+    <input type="text" id="numero" placeholder="Número da Casa">
+    
+    <button class="btn-whatsapp" onclick="enviarWhatsApp()">ENVIAR PEDIDO</button>
+</div>
+
+<script>
+    let carrinho = [];
+    let total = 0;
+    const MEU_NUMERO = "5500000000000"; // COLOQUE SEU ZAP AQUI
+
+    function add(nome, preco) {
+        carrinho.push(nome);
+        total += preco;
+        const lista = document.getElementById('lista-pedido');
+        lista.innerHTML = carrinho.join(", ");
+        document.getElementById('total').textContent = total;
+    }
+
+    function enviarWhatsApp() {
+        const n = document.getElementById('nome').value;
+        const e = document.getElementById('endereco').value;
+        const b = document.getElementById('bairro').value;
+        const num = document.getElementById('numero').value;
+        
+        if(!n || !e || carrinho.length == 0) return alert("Preencha tudo!");
+
+        let msg = `*NOVO PEDIDO DO ADRIAN APP*%0A*Cliente:* ${n}%0A*Itens:* ${carrinho.join(", ")}%0A*Total:* $${total}%0A*Endereço:* ${e}, ${num} - ${b}`;
+        window.open(`https://wa.me/${MEU_NUMERO}?text=${msg}`);
+    }
+</script>
+
+</body>
+</html>
